@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindvalley SEO/AEO Masterclass Strategy | Proposal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --mv-purple: #7a12d4;
+            --mv-purple-light: #9B4DCA;
+            --mv-aqua: #00D4AA;
+            --mv-dark: #111111;
+            --mv-gray: #6B7280;
+            --mv-light: #F8FAFC;
+            --mv-white: #FFFFFF;
+            --mv-red: #EF4444;
+            --mv-green: #10B981;
+            --mv-yellow: #F59E0B;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--mv-dark);
+            background: var(--mv-light);
+        }
+
+        /* Print Styles */
+        @media print {
+            body { background: white; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+            section { break-inside: avoid; }
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav__logo img {
+            height: 32px;
+        }
+
+        .nav__logo span {
+            font-weight: 600;
+            color: var(--mv-gray);
+        }
+
+        .nav__links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav__links a {
+            color: var(--mv-gray);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav__links a:hover {
+            color: var(--mv-purple);
+        }
+
+        /* Cover */
+        .cover {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #111 0%, #1a1a2e 50%, #2d1f4e 100%);
+            color: white;
+            padding: 100px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(122,18,212,0.3) 0%, transparent 70%);
+        }
+
+        .cover::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,212,170,0.2) 0%, transparent 70%);
+        }
+
+        .cover__content {
+            text-align: center;
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover__badge {
+            display: inline-block;
+            background: rgba(0,212,170,0.15);
+            color: var(--mv-aqua);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cover__title {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .cover__title span {
+            background: linear-gradient(135deg, var(--mv-purple) 0%, var(--mv-aqua) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cover__subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 48px;
+            line-height: 1.7;
+        }
+
+        .cover__meta {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            padding-top: 48px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .cover__meta-item {
+            text-align: center;
+        }
+
+        .cover__meta-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 4px;
+        }
+
+        .cover__meta-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section--white {
+            background: var(--mv-white);
+        }
+
+        .section--gray {
+            background: var(--mv-light);
+        }
+
+        .section--dark {
+            background: var(--mv-dark);
+            color: white;
+        }
+
+        .section__header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section__number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--mv-purple);
+            color: white;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 40px;
+            margin-bottom: 16px;
+        }
+
+        .section__title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section__subtitle {
+            font-size: 18px;
+            color: var(--mv-gray);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--mv-white);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+
+        .card--bordered {
+            border: 2px solid rgba(0,0,0,0.05);
+            box-shadow: none;
+        }
+
+        .card__title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        /* Tables */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 24px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        th {
+            background: var(--mv-light);
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--mv-gray);
+        }
+
+        tr:hover {
+            background: rgba(122,18,212,0.02);
+        }
+
+        /* Status Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge--red {
+            background: rgba(239,68,68,0.1);
+            color: var(--mv-red);
+        }
+
+        .badge--green {
+            background: rgba(16,185,129,0.1);
+            color: var(--mv-green);
+        }
+
+        .badge--yellow {
+            background: rgba(245,158,11,0.1);
+            color: var(--mv-yellow);
+        }
+
+        .badge--purple {
+            background: rgba(122,18,212,0.1);
+            color: var(--mv-purple);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin: 32px 0;
+        }
+
+        .stat-card {
+            background: var(--mv-white);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card--problem {
+            border-left: 4px solid var(--mv-red);
+        }
+
+        .stat-card--solution {
+            border-left: 4px solid var(--mv-green);
+        }
+
+        .stat-card__value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-card__label {
+            font-size: 14px;
+            color: var(--mv-gray);
+        }
+
+        /* Pathway Cards */
+        .pathway-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .pathway-card {
+            background: var(--mv-white);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pathway-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .pathway-card--manifesting::before {
+            background: linear-gradient(90deg, #9B4DCA, #7a12d4);
+        }
+
+        .pathway-card--ai::before {
+            background: linear-gradient(90deg, #00D4AA, #10B981);
+        }
+
+        .pathway-card--speaking::before {
+            background: linear-gradient(90deg, #F59E0B, #EF4444);
+        }
+
+        .pathway-card--longevity::before {
+            background: linear-gradient(90deg, #3B82F6, #6366F1);
+        }
+
+        .pathway-card__number {
+            font-size: 48px;
+            font-weight: 800;
+            color: rgba(0,0,0,0.05);
+            position: absolute;
+            top: 16px;
+            right: 24px;
+        }
+
+        .pathway-card__title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .pathway-card__subtitle {
+            font-size: 14px;
+            color: var(--mv-gray);
+            margin-bottom: 20px;
+        }
+
+        .pathway-card__pages {
+            list-style: none;
+        }
+
+        .pathway-card__pages li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 14px;
+            color: var(--mv-gray);
+        }
+
+        .pathway-card__pages li:last-child {
+            border-bottom: none;
+        }
+
+        .pathway-card__pages code {
+            background: var(--mv-light);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: var(--mv-purple);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--mv-purple) 0%, var(--mv-aqua) 100%);
+        }
+
+        .timeline__item {
+            position: relative;
+            padding-bottom: 40px;
+        }
+
+        .timeline__item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline__dot {
+            position: absolute;
+            left: -33px;
+            width: 16px;
+            height: 16px;
+            background: var(--mv-purple);
+            border-radius: 50%;
+            border: 4px solid var(--mv-white);
+        }
+
+        .timeline__content {
+            background: var(--mv-white);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline__title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .timeline__period {
+            display: inline-block;
+            background: var(--mv-light);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--mv-purple);
+            margin-bottom: 12px;
+        }
+
+        /* Comparison */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .comparison__col {
+            border-radius: var(--radius);
+            padding: 32px;
+        }
+
+        .comparison__col--current {
+            background: rgba(239,68,68,0.05);
+            border: 2px solid rgba(239,68,68,0.2);
+        }
+
+        .comparison__col--new {
+            background: rgba(16,185,129,0.05);
+            border: 2px solid rgba(16,185,129,0.2);
+        }
+
+        .comparison__title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .comparison__col--current .comparison__title {
+            color: var(--mv-red);
+        }
+
+        .comparison__col--new .comparison__title {
+            color: var(--mv-green);
+        }
+
+        .comparison__list {
+            list-style: none;
+        }
+
+        .comparison__list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 15px;
+        }
+
+        .comparison__list li:last-child {
+            border-bottom: none;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .kpi-card {
+            background: var(--mv-white);
+            border-radius: var(--radius);
+            padding: 32px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .kpi-card__period {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--mv-gray);
+            margin-bottom: 16px;
+        }
+
+        .kpi-card__value {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--mv-purple) 0%, var(--mv-aqua) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .kpi-card__label {
+            font-size: 14px;
+            color: var(--mv-gray);
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .checklist__check {
+            width: 24px;
+            height: 24px;
+            background: var(--mv-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .checklist__x {
+            width: 24px;
+            height: 24px;
+            background: var(--mv-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 40px;
+            text-align: center;
+            background: var(--mv-dark);
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cover__title { font-size: 36px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .pathway-grid { grid-template-columns: 1fr; }
+            .comparison { grid-template-columns: 1fr; }
+            .kpi-grid { grid-template-columns: 1fr; }
+            .cover__meta { flex-direction: column; gap: 24px; }
+            .nav__links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav no-print">
+        <div class="nav__logo">
+            <img src="https://res.cloudinary.com/mindvalley/image/upload/v1640746015/mvcom/mv-logo.svg" alt="Mindvalley">
+            <span>Strategy Proposal</span>
+        </div>
+        <div class="nav__links">
+            <a href="#problem">Problem</a>
+            <a href="#strategy">Strategy</a>
+            <a href="#pathways">Pathways</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#kpis">KPIs</a>
+        </div>
+    </nav>
+
+    <!-- Cover -->
+    <section class="cover">
+        <div class="cover__content">
+            <span class="cover__badge">Strategic Proposal</span>
+            <h1 class="cover__title">Masterclass <span>SEO/AEO</span> Lead Generation Engine</h1>
+            <p class="cover__subtitle">A focused strategy to generate 10,000+ qualified leads per month through search engine optimization, answer engine optimization, and strategic paid amplification—all centered on the 4 key pathways.</p>
+            <div class="cover__meta">
+                <div class="cover__meta-item">
+                    <div class="cover__meta-label">Focus</div>
+                    <div class="cover__meta-value">4 Pathways</div>
+                </div>
+                <div class="cover__meta-item">
+                    <div class="cover__meta-label">Goal</div>
+                    <div class="cover__meta-value">10K+ Leads/Month</div>
+                </div>
+                <div class="cover__meta-item">
+                    <div class="cover__meta-label">Approach</div>
+                    <div class="cover__meta-value">SEO + AEO + Paid Boost</div>
+                </div>
+                <div class="cover__meta-item">
+                    <div class="cover__meta-label">Date</div>
+                    <div class="cover__meta-value">January 2026</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="section--white">
+        <div class="container">
+            <div class="section__header">
+                <div class="section__number">1</div>
+                <h2 class="section__title">The Current Problem</h2>
+                <p class="section__subtitle">Blog-focused SEO is generating traffic, not revenue</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card stat-card--problem">
+                    <div class="stat-card__value" style="color: var(--mv-red);">$8,170</div>
+                    <div class="stat-card__label">Quarterly Blog Revenue</div>
+                </div>
+                <div class="stat-card stat-card--problem">
+                    <div class="stat-card__value" style="color: var(--mv-red);">$10</div>
+                    <div class="stat-card__label">Value Per Lead</div>
+                </div>
+                <div class="stat-card stat-card--problem">
+                    <div class="stat-card__value" style="color: var(--mv-red);">6.4s</div>
+                    <div class="stat-card__label">Page Load Time (LCP)</div>
+                </div>
+                <div class="stat-card stat-card--problem">
+                    <div class="stat-card__value" style="color: var(--mv-red);">-62%</div>
+                    <div class="stat-card__label">ROI on Agency Spend</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 32px;">
+                <h3 class="card__title">Why Current SEO Isn't Working</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Issue</th>
+                                <th>Impact</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Blog articles target informational keywords</td>
+                                <td>Traffic has low purchase intent</td>
+                                <td><span class="badge badge--red">Critical</span></td>
+                            </tr>
+                            <tr>
+                                <td>Masterclass pages designed for ads, not SEO</td>
+                                <td>Can't rank organically, no schema markup</td>
+                                <td><span class="badge badge--red">Critical</span></td>
+                            </tr>
+                            <tr>
+                                <td>Core Web Vitals failing on all metrics</td>
+                                <td>30-40% visitor loss before page loads</td>
+                                <td><span class="badge badge--red">Critical</span></td>
+                            </tr>
+                            <tr>
+                                <td>No AEO optimization</td>
+                                <td>Not cited by ChatGPT, Perplexity, etc.</td>
+                                <td><span class="badge badge--yellow">High</span></td>
+                            </tr>
+                            <tr>
+                                <td>Agency focused on vanity metrics</td>
+                                <td>14M impressions → $8K revenue</td>
+                                <td><span class="badge badge--yellow">High</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Section -->
+    <section id="strategy" class="section--gray page-break">
+        <div class="container">
+            <div class="section__header">
+                <div class="section__number">2</div>
+                <h2 class="section__title">The New Strategy</h2>
+                <p class="section__subtitle">Masterclass-focused SEO/AEO with paid amplification</p>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison__col comparison__col--current">
+                    <div class="comparison__title">
+                        <span>✕</span> Current Approach
+                    </div>
+                    <ul class="comparison__list">
+                        <li>Write blog articles at scale</li>
+                        <li>Target informational keywords</li>
+                        <li>Capture email → nurture → convert</li>
+                        <li>Masterclass pages for ads only</li>
+                        <li>No AEO strategy</li>
+                        <li>Measure impressions & clicks</li>
+                    </ul>
+                </div>
+                <div class="comparison__col comparison__col--new">
+                    <div class="comparison__title">
+                        <span>✓</span> New Approach
+                    </div>
+                    <ul class="comparison__list">
+                        <li>Build outcome-based landing pages</li>
+                        <li>Target buyer-intent keywords</li>
+                        <li>Direct to masterclass signup</li>
+                        <li>SEO/AEO-optimized masterclass pages</li>
+                        <li>Full AEO implementation</li>
+                        <li>Measure leads & revenue</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 40px;">
+                <h3 class="card__title">Three-Pillar Approach</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px;">
+                    <div style="text-align: center; padding: 24px; background: var(--mv-light); border-radius: 12px;">
+                        <div style="font-size: 32px; margin-bottom: 12px;">🔍</div>
+                        <h4 style="margin-bottom: 8px;">SEO</h4>
+                        <p style="font-size: 14px; color: var(--mv-gray);">Rank masterclass pages for buyer-intent keywords</p>
+                    </div>
+                    <div style="text-align: center; padding: 24px; background: var(--mv-light); border-radius: 12px;">
+                        <div style="font-size: 32px; margin-bottom: 12px;">🤖</div>
+                        <h4 style="margin-bottom: 8px;">AEO</h4>
+                        <p style="font-size: 14px; color: var(--mv-gray);">Get recommended by ChatGPT, Perplexity, Gemini</p>
+                    </div>
+                    <div style="text-align: center; padding: 24px; background: var(--mv-light); border-radius: 12px;">
+                        <div style="font-size: 32px; margin-bottom: 12px;">📈</div>
+                        <h4 style="margin-bottom: 8px;">Paid Boost</h4>
+                        <p style="font-size: 14px; color: var(--mv-gray);">Amplify top-performing organic pages</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pathways Section -->
+    <section id="pathways" class="section--white page-break">
+        <div class="container">
+            <div class="section__header">
+                <div class="section__number">3</div>
+                <h2 class="section__title">The 4 Pathways</h2>
+                <p class="section__subtitle">All SEO/AEO efforts focus exclusively on these pathways</p>
+            </div>
+
+            <div class="pathway-grid">
+                <div class="pathway-card pathway-card--manifesting">
+                    <div class="pathway-card__number">01</div>
+                    <h3 class="pathway-card__title">Manifesting</h3>
+                    <p class="pathway-card__subtitle">Highest search volume, proven Mindvalley strength</p>
+                    <ul class="pathway-card__pages">
+                        <li><code>/free-manifestation-masterclass</code></li>
+                        <li><code>/law-of-attraction-course-free</code></li>
+                        <li><code>/how-to-manifest-money</code></li>
+                        <li><code>/manifestation-techniques-free</code></li>
+                        <li><code>/abundance-mindset-masterclass</code></li>
+                    </ul>
+                </div>
+
+                <div class="pathway-card pathway-card--ai">
+                    <div class="pathway-card__number">02</div>
+                    <h3 class="pathway-card__title">AI & Entrepreneurship</h3>
+                    <p class="pathway-card__subtitle">Explosive demand, timely positioning</p>
+                    <ul class="pathway-card__pages">
+                        <li><code>/ai-for-entrepreneurs-masterclass</code></li>
+                        <li><code>/start-business-with-ai-free</code></li>
+                        <li><code>/ai-productivity-course-free</code></li>
+                        <li><code>/entrepreneur-mindset-masterclass</code></li>
+                        <li><code>/online-business-free-course</code></li>
+                    </ul>
+                </div>
+
+                <div class="pathway-card pathway-card--speaking">
+                    <div class="pathway-card__number">03</div>
+                    <h3 class="pathway-card__title">Speaking & Influencer</h3>
+                    <p class="pathway-card__subtitle">Lower competition, easier wins</p>
+                    <ul class="pathway-card__pages">
+                        <li><code>/public-speaking-masterclass-free</code></li>
+                        <li><code>/become-influencer-course</code></li>
+                        <li><code>/personal-branding-masterclass</code></li>
+                        <li><code>/confidence-speaking-free</code></li>
+                        <li><code>/thought-leadership-course</code></li>
+                    </ul>
+                </div>
+
+                <div class="pathway-card pathway-card--longevity">
+                    <div class="pathway-card__number">04</div>
+                    <h3 class="pathway-card__title">Longevity</h3>
+                    <p class="pathway-card__subtitle">Growing trend, strong brand alignment</p>
+                    <ul class="pathway-card__pages">
+                        <li><code>/biohacking-masterclass-free</code></li>
+                        <li><code>/longevity-course-free</code></li>
+                        <li><code>/anti-aging-secrets-masterclass</code></li>
+                        <li><code>/optimize-health-free-course</code></li>
+                        <li><code>/live-longer-masterclass</code></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 40px;">
+                <h3 class="card__title">Total Pages to Build: 20</h3>
+                <p style="color: var(--mv-gray); margin-top: 8px;">4 primary landing pages (one per pathway) + 16 outcome-specific pages (4 per pathway)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page Requirements -->
+    <section class="section--gray page-break">
+        <div class="container">
+            <div class="section__header">
+                <div class="section__number">4</div>
+                <h2 class="section__title">Page Requirements</h2>
+                <p class="section__subtitle">Every masterclass landing page must include these elements</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                <div class="card">
+                    <h3 class="card__title">SEO Requirements</h3>
+                    <ul class="checklist">
+                        <li>
+                            <span class="checklist__check">✓</span>
+                            <div>
+                                <strong>Page Speed</strong><br>
+                                <span style="color: var(--mv-gray); font-size: 14px;">LCP < 2.5s, INP < 200ms, CLS < 0.1</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checklist__check">✓</span>
+                            <div>
+                                <strong>Keyword-Targeted H1</strong><br>
+                                <span style="color: var(--mv-gray); font-size: 14px;">"Free Manifestation Masterclass" not "Dreams Stuck?"</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checklist__check">✓</span>
+                            <div>
+                                <strong>Schema Markup</strong><br>
+                                <span style="color: var(--mv-gray); font-size: 14px;">FAQ, Course, Video, Review schemas</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checklist__check">✓</span>
+                            <div>
+                                <strong>800-1,500 Words</strong><br>
+                                <span style="color: var(--mv-gray); font-size: 14px;">Unique, valuable content per page</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checklist__check">✓</span>
+                            <div>
+                                <strong>Mobile Optimized</strong><br>
+                                <span style="color: var(--mv-gray); font-size: 14px;">Fully responsive, fast on all devices</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="card__title">AEO Requirements</h3>
+                    <ul class="checklist">
+                        <li>
+                            <span class="checklist__check">✓</span>
+                            <div>
+                                <strong>FAQ Section</strong><br>
+                                <span style="color: var(--mv-gray); font-size: 14px;">5-8 questions people actually ask LLMs</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checklist__check">✓</span>
+                            <div>
+                                <strong>Clear Definitions</strong><br>
+                                <span style="color: var(--mv-gray); font-size: 14px;">"What is manifestation?" answered directly</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checklist__check">✓</span>
+                            <div>
+                                <strong>Credibility Signals</strong><br>
+                                <span style="color: var(--mv-gray); font-size: 14px;">Teacher credentials, media mentions, testimonials</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checklist__check">✓</span>
+                            <div>
+                                <strong>Structured Content</strong><br>
+                                <span style="color: var(--mv-gray); font-size: 14px;">Lists, tables, clear headings for AI parsing</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checklist__check">✓</span>
+                            <div>
+                                <strong>Outcome Statements</strong><br>
+                                <span style="color: var(--mv-gray); font-size: 14px;">"You will learn X, Y, Z" explicitly stated</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline" class="section--white page-break">
+        <div class="container">
+            <div class="section__header">
+                <div class="section__number">5</div>
+                <h2 class="section__title">Implementation Timeline</h2>
+                <p class="section__subtitle">Phased rollout for maximum impact</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline__item">
+                    <div class="timeline__dot"></div>
+                    <div class="timeline__content">
+                        <span class="timeline__period">Weeks 1-2</span>
+                        <h4 class="timeline__title">Phase 1: Foundation</h4>
+                        <ul style="margin-top: 12px; margin-left: 20px; color: var(--mv-gray);">
+                            <li>Fix Core Web Vitals on all masterclass pages</li>
+                            <li>Build SEO/AEO page template</li>
+                            <li>Create 4 primary landing pages (one per pathway)</li>
+                            <li>Implement schema markup</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline__item">
+                    <div class="timeline__dot"></div>
+                    <div class="timeline__content">
+                        <span class="timeline__period">Weeks 3-8</span>
+                        <h4 class="timeline__title">Phase 2: Scale</h4>
+                        <ul style="margin-top: 12px; margin-left: 20px; color: var(--mv-gray);">
+                            <li>Build 16 additional outcome-specific pages</li>
+                            <li>Create FAQ content for each page</li>
+                            <li>Internal linking structure</li>
+                            <li>Begin paid boost testing on top performers</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline__item">
+                    <div class="timeline__dot"></div>
+                    <div class="timeline__content">
+                        <span class="timeline__period">Weeks 9-12</span>
+                        <h4 class="timeline__title">Phase 3: Amplify</h4>
+                        <ul style="margin-top: 12px; margin-left: 20px; color: var(--mv-gray);">
+                            <li>Scale paid boost on winning pages</li>
+                            <li>AEO monitoring and optimization</li>
+                            <li>A/B test page variations</li>
+                            <li>Expand to additional sub-topics</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline__item">
+                    <div class="timeline__dot" style="background: var(--mv-aqua);"></div>
+                    <div class="timeline__content">
+                        <span class="timeline__period">Ongoing</span>
+                        <h4 class="timeline__title">Phase 4: Optimize</h4>
+                        <ul style="margin-top: 12px; margin-left: 20px; color: var(--mv-gray);">
+                            <li>Weekly performance monitoring</li>
+                            <li>Content updates based on ranking data</li>
+                            <li>LLM citation tracking</li>
+                            <li>Continuous page speed optimization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KPIs -->
+    <section id="kpis" class="section--gray page-break">
+        <div class="container">
+            <div class="section__header">
+                <div class="section__number">6</div>
+                <h2 class="section__title">Projected Results</h2>
+                <p class="section__subtitle">Conservative estimates based on implementation</p>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-card__period">Month 3</div>
+                    <div class="kpi-card__value">2,500</div>
+                    <div class="kpi-card__label">Leads/Month</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-card__period">Month 6</div>
+                    <div class="kpi-card__value">5,500</div>
+                    <div class="kpi-card__label">Leads/Month</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-card__period">Month 12</div>
+                    <div class="kpi-card__value">10,000+</div>
+                    <div class="kpi-card__label">Leads/Month</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 40px;">
+                <h3 class="card__title">Lead Source Breakdown (Month 6 Projection)</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Leads/Month</th>
+                                <th>% of Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>SEO (Organic Search)</td>
+                                <td>2,000</td>
+                                <td>36%</td>
+                            </tr>
+                            <tr>
+                                <td>AEO (LLM Referrals)</td>
+                                <td>1,000</td>
+                                <td>18%</td>
+                            </tr>
+                            <tr>
+                                <td>Paid Boost (Amplified Organic)</td>
+                                <td>2,500</td>
+                                <td>46%</td>
+                            </tr>
+                            <tr style="font-weight: 600; background: var(--mv-light);">
+                                <td>Total</td>
+                                <td>5,500</td>
+                                <td>100%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We're NOT Doing -->
+    <section class="section--white">
+        <div class="container">
+            <div class="section__header">
+                <div class="section__number">7</div>
+                <h2 class="section__title">What We're NOT Doing</h2>
+                <p class="section__subtitle">Focus means saying no</p>
+            </div>
+
+            <div class="card">
+                <ul class="checklist">
+                    <li>
+                        <span class="checklist__x">✕</span>
+                        <div>
+                            <strong>Writing more blog articles</strong><br>
+                            <span style="color: var(--mv-gray); font-size: 14px;">Low ROI, informational traffic doesn't convert</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="checklist__x">✕</span>
+                        <div>
+                            <strong>Generic "free courses" promotion</strong><br>
+                            <span style="color: var(--mv-gray); font-size: 14px;">Too broad, doesn't match specific search intent</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="checklist__x">✕</span>
+                        <div>
+                            <strong>Optimizing for impressions</strong><br>
+                            <span style="color: var(--mv-gray); font-size: 14px;">Vanity metrics don't pay bills</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="checklist__x">✕</span>
+                        <div>
+                            <strong>Building content without conversion intent</strong><br>
+                            <span style="color: var(--mv-gray); font-size: 14px;">Every page must drive masterclass signups</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="checklist__x">✕</span>
+                        <div>
+                            <strong>Topics outside the 4 pathways</strong><br>
+                            <span style="color: var(--mv-gray); font-size: 14px;">Focus on Manifesting, AI/Entrepreneurship, Speaking, Longevity only</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Next Steps -->
+    <section class="section--dark">
+        <div class="container">
+            <div class="section__header">
+                <div class="section__number" style="background: var(--mv-aqua);">8</div>
+                <h2 class="section__title">Next Steps</h2>
+                <p class="section__subtitle" style="color: rgba(255,255,255,0.7);">Immediate actions required</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+                <div style="background: rgba(255,255,255,0.05); border-radius: 16px; padding: 32px;">
+                    <div style="font-size: 48px; font-weight: 800; color: var(--mv-aqua); margin-bottom: 16px;">1</div>
+                    <h4 style="margin-bottom: 8px;">Technical</h4>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px;">Engineering team fixes Core Web Vitals on all masterclass pages</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); border-radius: 16px; padding: 32px;">
+                    <div style="font-size: 48px; font-weight: 800; color: var(--mv-aqua); margin-bottom: 16px;">2</div>
+                    <h4 style="margin-bottom: 8px;">Content</h4>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px;">Build first 4 SEO/AEO landing pages using provided template</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); border-radius: 16px; padding: 32px;">
+                    <div style="font-size: 48px; font-weight: 800; color: var(--mv-aqua); margin-bottom: 16px;">3</div>
+                    <h4 style="margin-bottom: 8px;">Paid</h4>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px;">Prepare boost budget for amplifying top performers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Mindvalley SEO/AEO Masterclass Strategy | January 2026</p>
+    </footer>
+</body>
+</html>
